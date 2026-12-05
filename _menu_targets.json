@@ -1,0 +1,18 @@
+{
+  "_comment": "Table de mapping du menu principal (§4 bis). Persiste entre builds. Exclu du livrable final (prefixe _). Revalider chaque URL a chaque build via WebFetch/HEAD; si 404 -> chercher nouveau match dans index_links.js.",
+  "base": "https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/",
+  "verified_at": "2026-06-06",
+  "entries": [
+    { "label": "Accueil",          "url": "https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/index.html",                              "http": 200, "source": "racine",                  "active": true },
+    { "label": "Menu Rapide",      "url": "https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/index.html",                              "http": 200, "source": "fallback racine (aucun equivalent reel)" },
+    { "label": "Aleatoire",        "url": "https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/sitealeatoire/index.html",                "http": 200, "source": "index_links.js" },
+    { "label": "Mes Bannieres",    "url": "https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Les_Bannieres_De_Pascal/index.html",     "http": 200, "source": "index_links.js" },
+    { "label": "Musique Pascal",   "url": "https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/La_Musique_Libre/index.html",            "http": 200, "source": "index_links.js" },
+    { "label": "Menu Sociaux",     "url": "https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/menusociaux/index.html",                  "http": 200, "source": "index_links.js" },
+    { "label": "Mon Arts",         "url": "https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Les_Toiles_De_Pascal/index.html",        "http": 200, "source": "index_links.js" },
+    { "label": "Video en ligne",   "url": "https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Video_En_Ligne/index.html",              "http": 200, "source": "index_links.js" },
+    { "label": "Clips Video",      "url": "https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/clipenligne/index.html",                  "http": 200, "source": "index_links.js" },
+    { "label": "Folie De Pascal",  "url": "https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Index_De_Folie_De_Pascal/index.html",    "http": 200, "source": "index_links.js" },
+    { "label": "Illution Optique", "url": "https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/300_illusions_Optiques/index.html",      "http": 200, "source": "index_links.js" }
+  ]
+}

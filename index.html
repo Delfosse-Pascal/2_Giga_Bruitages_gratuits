@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Accueil - Atelier de Reparation de Jukebox</title>
+<link rel="canonical" href="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/">
+<link rel="icon" href="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/favicondepascal.png" type="image/png">
+<link rel="icon" href="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/favicondepascal.ico" type="image/x-icon">
+<link rel="stylesheet" href="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/style.css" onerror="this.remove()">
+<script src="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/script.js" defer onerror="this.remove()"></script>
+<link rel="stylesheet" href="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/basedusite.css" onerror="this.remove()">
+<style>
+
+:root,html[data-theme="dark"]{
+ --bg:#0e0e12;--bg2:#16161d;--panel:#1c1c26;--panel2:#23232e;
+ --text:#f5ecd6;--muted:#c7bfa8;--border:#3a3a48;
+ --neon:#ff2e4d;--turq:#1fd6c5;--gold:#ffcf4d;--chrome:#d9dde2;
+ --link:#ffe08a;--linkbg:#23232e;--shadow:rgba(0,0,0,.55);
+}
+html[data-theme="light"]{
+ --bg:#efe6d2;--bg2:#e7dcc4;--panel:#fffaf0;--panel2:#f6eedd;
+ --text:#1a1a1f;--muted:#4a4438;--border:#c9bfa6;
+ --neon:#c40d2b;--turq:#0a7d72;--gold:#8a5d00;--chrome:#5a5f66;
+ --link:#7a2e00;--linkbg:#fffaf0;--shadow:rgba(80,60,30,.20);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ margin:0;padding:0;background:var(--bg);color:var(--text);
+ font-family:var(--user-font,'Special Elite',Georgia,serif);
+ line-height:1.55;min-height:100vh;position:relative;
+}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+ background-image:var(--bg-pat,none);background-attachment:fixed;}
+a{color:var(--link)}
+/* ===== MENUS (triple verrouillage couche CSS) ===== */
+body>nav.main-menu,body>nav.social-menu,body>header.toolbar{
+ display:flex!important;justify-content:center!important;align-items:center!important;
+ margin:0 auto!important;width:100%!important;float:none!important;flex-wrap:wrap!important;
+ gap:.4rem;padding:.55rem .6rem;border-bottom:2px solid var(--border);
+}
+body>nav.main-menu{background:var(--panel);}
+body>nav.social-menu{background:var(--panel2);}
+body>header.toolbar{background:linear-gradient(0deg,var(--bg2),var(--panel));position:sticky;top:0;z-index:50;box-shadow:0 2px 10px var(--shadow);}
+body>nav.main-menu>ul,body>nav.social-menu>ul{
+ display:flex!important;justify-content:center!important;align-items:center!important;
+ flex-wrap:wrap!important;margin:0 auto!important;padding:0;list-style:none;gap:.35rem;width:auto!important;
+}
+body>nav.main-menu a,body>nav.social-menu a{
+ display:inline-block;text-decoration:none;font-size:.86rem;font-weight:700;
+ padding:.32rem .62rem;border-radius:7px;border:1px solid var(--border);
+ white-space:nowrap;transition:transform .18s ease,filter .18s ease;
+}
+/* verrou couleur : bat tout CSS externe (cas style.css forcant color:#fff) */
+html[data-theme="dark"] body>nav.main-menu a,html[data-theme="dark"] body>nav.social-menu a{color:#ffe08a!important;background:#23232e!important;}
+html[data-theme="light"] body>nav.main-menu a,html[data-theme="light"] body>nav.social-menu a{color:#7a2e00!important;background:#fffaf0!important;}
+body>nav.main-menu a:hover,body>nav.social-menu a:hover{transform:translateY(-2px);filter:brightness(1.15)}
+/* lien actif : selecteur theme-scope (specificite 0,3,4) pour battre la regle de couleur theme (0,2,4) */
+html[data-theme="dark"] body>nav.main-menu a.active,html[data-theme="light"] body>nav.main-menu a.active{color:#14141a!important;background:linear-gradient(135deg,#ff2e4d,#ffcf4d)!important;border-color:#ff2e4d!important;}
+/* ===== toolbar ===== */
+.toolbar .btn,.toolbar button{
+ font-family:inherit;font-size:.9rem;font-weight:700;cursor:pointer;
+ padding:.42rem .8rem;border-radius:8px;border:1px solid var(--border);
+ color:var(--text);background:var(--panel2);text-decoration:none;display:inline-flex;align-items:center;gap:.3rem;
+ transition:transform .18s ease,filter .18s ease;
+}
+.toolbar .btn:hover,.toolbar button:hover{transform:translateY(-2px);filter:brightness(1.12)}
+.toolbar .btn-music{
+ color:#14141a!important;border:none;
+ background:linear-gradient(90deg,#ff2e4d,#ffcf4d,#1fd6c5,#ff2e4d);
+ background-size:300% 100%;animation:jukeflow 6s linear infinite;font-weight:800;
+}
+@keyframes jukeflow{0%{background-position:0% 50%}100%{background-position:300% 50%}}
+@media (prefers-reduced-motion:reduce){.toolbar .btn-music{animation:none}}
+/* ===== layout ===== */
+.pagehdr{padding:1.6rem 1rem;text-align:center;color:#fff;background:var(--hdr-grad,linear-gradient(135deg,#ff2e4d,#7a0b1c));
+ border-bottom:3px solid var(--border);text-shadow:0 2px 6px rgba(0,0,0,.75)}
+.pagehdr h1{margin:.1rem 0;font-size:2rem;letter-spacing:.5px}
+.pagehdr .sub{font-size:1rem;opacity:.95}
+.breadcrumb{max-width:1100px;margin:.7rem auto 0;padding:.4rem 1rem;font-size:.9rem;color:var(--muted)}
+.breadcrumb a{color:var(--link);font-weight:700}
+.intro{max-width:1000px;margin:.6rem auto;padding:.9rem 1.2rem;background:var(--panel);
+ border:1px solid var(--border);border-left:5px solid var(--accent,#ff2e4d);border-radius:10px;color:var(--text)}
+main{max-width:1200px;margin:0 auto;padding:1rem}
+footer{max-width:1200px;margin:2rem auto 1rem;padding:1rem;border-top:2px solid var(--border);
+ text-align:center;color:var(--muted);font-size:.85rem}
+/* ===== grilles media ===== */
+.mgrid{display:grid;gap:1rem;grid-template-columns:repeat(auto-fill,minmax(var(--gmin,180px),1fr))}
+figure.card{margin:0;background:var(--panel);border:1px solid var(--border);border-radius:12px;
+ overflow:hidden;box-shadow:0 3px 10px var(--shadow);display:flex;flex-direction:column}
+figure.card .thumb{display:block;width:100%;aspect-ratio:1/1;object-fit:contain;background:var(--bg2);cursor:zoom-in}
+figure.card figcaption{padding:.5rem .6rem;font-size:.8rem;color:var(--text);word-break:break-all}
+figure.card .meta{display:block;color:var(--muted);font-size:.74rem;margin-top:.2rem}
+figure.card audio{width:100%;margin-top:.4rem}
+.aud .ic{font-size:2.4rem;text-align:center;padding:.6rem 0;color:var(--accent,#ff2e4d)}
+/* ===== tuiles navigation ===== */
+.tiles{display:grid;gap:1.2rem;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));margin-top:1rem}
+.tile{position:relative;display:flex;flex-direction:column;justify-content:flex-end;
+ min-height:200px;text-decoration:none;color:#fff;border:2px solid var(--border);overflow:hidden;
+ background:var(--panel2);box-shadow:0 4px 14px var(--shadow);transition:transform .2s ease,filter .2s ease}
+.tile:hover{transform:translateY(-4px) scale(1.02);filter:brightness(1.08)}
+.tile .tbg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.tile .tov{position:absolute;inset:0;z-index:1;background:linear-gradient(0deg,rgba(0,0,0,.82),rgba(0,0,0,.15) 55%,rgba(0,0,0,.05))}
+.tile .tt{position:relative;z-index:2;padding:.7rem .8rem;font-weight:800;font-size:1.05rem;text-shadow:0 2px 5px rgba(0,0,0,.9)}
+.tile .tc{position:relative;z-index:2;padding:0 .8rem .7rem;font-size:.82rem;color:#ffe08a;text-shadow:0 1px 3px rgba(0,0,0,.9)}
+.tile.noimg{background:var(--hdr-grad,linear-gradient(135deg,#ff2e4d,#7a0b1c))}
+/* ===== pagination ===== */
+.pager{display:flex;justify-content:center;align-items:center;gap:.35rem;flex-wrap:wrap;margin:1.6rem 0}
+.pager a,.pager span{padding:.4rem .7rem;border-radius:7px;border:1px solid var(--border);font-weight:700;text-decoration:none}
+.pager a{color:var(--link);background:var(--panel2)}
+.pager .cur{color:#14141a;background:linear-gradient(135deg,#ff2e4d,#ffcf4d);border-color:#ff2e4d;cursor:default}
+.pager .dis{opacity:.45;color:var(--muted);background:var(--panel);cursor:default}
+/* ===== lightbox ===== */
+#lightbox{display:none;position:fixed;inset:0;z-index:200;background:rgba(7,7,10,.94);
+ align-items:center;justify-content:center;flex-direction:column}
+#lightbox img{max-width:92vw;max-height:78vh;object-fit:contain;border:3px solid var(--chrome);border-radius:8px;background:#000}
+#lb-cap{color:#f5ecd6;margin-top:.7rem;font-size:.95rem;max-width:90vw;text-align:center;word-break:break-all}
+.lb-btn{position:fixed;top:50%;transform:translateY(-50%);font-size:2.4rem;color:#fff;background:rgba(255,46,77,.85);
+ border:none;width:54px;height:64px;border-radius:10px;cursor:pointer;font-weight:800}
+.lb-prev{left:2vw}.lb-next{right:2vw}
+.lb-close{position:fixed;top:2vh;right:2vw;font-size:1.6rem;color:#14141a;background:#ffcf4d;border:none;
+ width:48px;height:48px;border-radius:50%;cursor:pointer;font-weight:900;transform:none}
+.note{max-width:1000px;margin:1rem auto;padding:1rem 1.2rem;background:var(--panel);border:1px dashed var(--border);
+ border-radius:10px;color:var(--text)}
+.note h3{margin:.2rem 0;color:var(--accent,#ff2e4d)}
+@media(max-width:600px){.pagehdr h1{font-size:1.5rem}.lb-btn{font-size:1.6rem;width:40px;height:52px}}
+
+:root{--hdr-grad:linear-gradient(135deg,#ff2e4d 0%,#7a0b1c 100%);--bg-pat:repeating-linear-gradient(45deg,rgba(255,255,255,.025) 0 12px,transparent 12px 24px);--accent:#ff2e4d;--gmin:160px}
+</style>
+</head>
+<body>
+<nav class="main-menu" style="display:flex;justify-content:center;align-items:center;width:100%;margin:0 auto;float:none;flex-wrap:wrap">
+<ul style="display:flex;justify-content:center;align-items:center;width:100%;margin:0 auto;float:none;flex-wrap:wrap">
+<li><a class="active" href="./index.html">Accueil</a></li>
+<li><a href="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/index.html" target="_blank" rel="noopener">Menu Rapide</a></li>
+<li><a href="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/sitealeatoire/index.html" target="_blank" rel="noopener">Aleatoire</a></li>
+<li><a href="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Les_Bannieres_De_Pascal/index.html" target="_blank" rel="noopener">Mes Bannieres</a></li>
+<li><a href="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/La_Musique_Libre/index.html" target="_blank" rel="noopener">Musique Pascal</a></li>
+<li><a href="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/menusociaux/index.html" target="_blank" rel="noopener">Menu Sociaux</a></li>
+<li><a href="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Les_Toiles_De_Pascal/index.html" target="_blank" rel="noopener">Mon Arts</a></li>
+<li><a href="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Video_En_Ligne/index.html" target="_blank" rel="noopener">Video en ligne</a></li>
+<li><a href="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/clipenligne/index.html" target="_blank" rel="noopener">Clips Video</a></li>
+<li><a href="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/De_Folie_De_Pascal/index.html" target="_blank" rel="noopener">Folie De Pascal</a></li>
+<li><a href="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/300_illusions_Optiques/index.html" target="_blank" rel="noopener">Illution Optique</a></li>
+</ul>
+</nav>
+<nav class="social-menu" style="display:flex;justify-content:center;align-items:center;width:100%;margin:0 auto;float:none;flex-wrap:wrap">
+<ul style="display:flex;justify-content:center;align-items:center;width:100%;margin:0 auto;float:none;flex-wrap:wrap">
+<li><a href="https://fr.pinterest.com/pascal509/mes-tableaux-tous-genre/" target="_blank" rel="noopener">Pinterest</a></li>
+<li><a href="https://www.flickr.com/photos/delfossepascal" target="_blank" rel="noopener">Flickr</a></li>
+<li><a href="https://www.tumblr.com/lestoilesdepascal" target="_blank" rel="noopener">Tumblr</a></li>
+<li><a href="https://x.com/PascalDelfossee" target="_blank" rel="noopener">X</a></li>
+<li><a href="https://www.youtube.com/c/DelfossePascal" target="_blank" rel="noopener">YouTube</a></li>
+</ul>
+</nav>
+<header class="toolbar" style="display:flex;justify-content:center;align-items:center;width:100%;margin:0 auto;float:none;flex-wrap:wrap">
+<button type="button" class="btn btn-music" data-action="music" data-music="./musique/index.html">♫ Musique</button>
+<button type="button" class="btn" data-action="font">Police</button>
+<a class="btn" href="./index.html">⌂ Accueil</a>
+<button type="button" class="btn" data-action="theme">☀ Clair</button>
+</header>
+<header class="pagehdr"><h1>♫ Atelier de Reparation de Jukebox</h1><div class="sub">Giga Bruitages, images & musiques libres &middot; 100%% hors-ligne</div></header>
+<div class="breadcrumb"><span>Accueil</span></div>
+<div class="intro">Bienvenue dans l'atelier : le capot du jukebox est ouvert, mecanique a nu sous les tubes lumineux. Trois grands tiroirs &mdash; les <b>bruitages</b>, la <b>galerie d'images</b> et le <b>lecteur de musique</b> &mdash; donnent acces a toutes les collections. Tout fonctionne sans connexion : ouvrez les pages directement depuis le disque. Themes clair/sombre, choix de police et visionneuse plein ecran sont disponibles dans la barre d'outils ci-dessus.</div>
+<main>
+<h2 style="text-align:center;color:var(--accent)">Les grands tiroirs</h2>
+<div class="tiles">
+<a class="tile" style="clip-path:circle(50% at 50% 50%);min-height:240px" href="Bruitage/index.html"><img class="tbg" loading="lazy" src="Bruitage/Audio_3D/1486486285-audio-speaker-multimedia-music-music-speaker-speaker-technology_81208.png" alt="Bruitages"><div class="tov"></div><div class="tt">Bruitages</div><div class="tc">432 media</div></a>
+<a class="tile noimg" style="clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%);min-height:240px" href="image/index.html"><div class="tov"></div><div class="tt">Galerie Images</div><div class="tc">271 media</div></a>
+<a class="tile noimg" style="clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);min-height:240px" href="musique/index.html"><div class="tov"></div><div class="tt">Lecteur Musique</div><div class="tc">7 media</div></a>
+</div>
+<h2 style="text-align:center;color:var(--accent);margin-top:2rem">Toutes les collections</h2>
+<div class="tiles">
+<a class="tile" style="clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)" href="Bruitage/Audio_3D/index.html"><img class="tbg" loading="lazy" src="Bruitage/Audio_3D/1486486285-audio-speaker-multimedia-music-music-speaker-speaker-technology_81208.png" alt="Audio 3D"><div class="tov"></div><div class="tt">Audio 3D</div><div class="tc">216 media</div></a>
+<a class="tile noimg" style="clip-path:polygon(15% 0,85% 0,100% 100%,0 100%)" href="Bruitage/Bruitages_Domestiques_Vol_1/index.html"><div class="tov"></div><div class="tt">Bruitages Domestiques Vol 1</div><div class="tc">101 media</div></a>
+<a class="tile noimg" style="clip-path:inset(0 round 14px)" href="Bruitage/Bruitages_Domestiques_Vol_2/index.html"><div class="tov"></div><div class="tt">Bruitages Domestiques Vol 2</div><div class="tc">31 media</div></a>
+<a class="tile noimg" style="clip-path:inset(0 round 4px)" href="Bruitage/Ocean/index.html"><div class="tov"></div><div class="tt">Ocean</div><div class="tc">23 media</div></a>
+<a class="tile noimg" style="clip-path:circle(50% at 50% 50%)" href="Bruitage/Suisse/index.html"><div class="tov"></div><div class="tt">Suisse</div><div class="tc">61 media</div></a>
+<a class="tile" style="clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%)" href="image/accessoires/index.html"><img class="tbg" loading="lazy" src="image/accessoires/music_acc_001.gif" alt="accessoires"><div class="tov"></div><div class="tt">accessoires</div><div class="tc">18 media</div></a>
+<a class="tile" style="clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)" href="image/danses/index.html"><img class="tbg" loading="lazy" src="image/danses/danse_001.gif" alt="danses"><div class="tov"></div><div class="tt">danses</div><div class="tc">48 media</div></a>
+<a class="tile" style="clip-path:polygon(15% 0,85% 0,100% 100%,0 100%)" href="image/instruments/index.html"><img class="tbg" loading="lazy" src="image/instruments/music_instr_001.gif" alt="instruments"><div class="tov"></div><div class="tt">instruments</div><div class="tc">57 media</div></a>
+<a class="tile" style="clip-path:inset(0 round 14px)" href="image/musiciens/index.html"><img class="tbg" loading="lazy" src="image/musiciens/musicien_001.gif" alt="musiciens"><div class="tov"></div><div class="tt">musiciens</div><div class="tc">104 media</div></a>
+<a class="tile" style="clip-path:inset(0 round 4px)" href="image/note_de_music/index.html"><img class="tbg" loading="lazy" src="image/note_de_music/note_music_001.gif" alt="note de music"><div class="tov"></div><div class="tt">note de music</div><div class="tc">44 media</div></a>
+<a class="tile noimg" style="clip-path:circle(50% at 50% 50%)" href="musique/index.html"><div class="tov"></div><div class="tt">Lecteur Musique</div><div class="tc">7 media</div></a>
+</div>
+</main>
+<footer>Atelier de reparation de jukebox &middot; <a href="./index.html">Retour a l'accueil</a> &middot; Bruitages, images et musiques libres &mdash; navigation 100% hors-ligne.</footer>
+
+<script>(function(){"use strict";
+function lg(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function ls(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+function setStyle(el,s){if(!el)return;for(var k in s){el.style.setProperty(k,s[k],'important');}}
+var FONTS=[["Elegante","'Special Elite',Georgia,serif"],["Courier","'Courier New',Courier,monospace"],["Georgia","Georgia,'Times New Roman',serif"],["Trebuchet","'Trebuchet MS',Verdana,sans-serif"],["Verdana","Verdana,Geneva,sans-serif"]];
+var t=lg('theme');if(t!=='light'&&t!=='dark'){t='dark';}document.documentElement.setAttribute('data-theme',t);
+function applyFont(i){i=((i%FONTS.length)+FONTS.length)%FONTS.length;document.documentElement.style.setProperty('--user-font',FONTS[i][1]);var b=document.querySelector('[data-action="font"]');if(b){b.textContent='Police : '+FONTS[i][0];}return i;}
+var fi=parseInt(lg('font-idx'),10);if(isNaN(fi)){fi=0;}fi=applyFont(fi);
+function themeLabel(){var b=document.querySelector('[data-action="theme"]');if(b){b.textContent=(document.documentElement.getAttribute('data-theme')==='dark')?'☀ Clair':'☾ Sombre';}}
+var curIdx=-1;
+function imgs(){return Array.prototype.slice.call(document.querySelectorAll('[data-lb]'));}
+function openLB(i){var a=imgs();if(!a.length)return;curIdx=((i%a.length)+a.length)%a.length;var el=a[curIdx];var ov=document.getElementById('lightbox');if(!ov)return;var im=document.getElementById('lb-img');if(im){im.setAttribute('src',el.getAttribute('data-full'));im.setAttribute('alt',el.getAttribute('data-name')||'');}var cap=document.getElementById('lb-cap');if(cap){cap.textContent=el.getAttribute('data-name')||'';}setStyle(ov,{display:'flex'});}
+function closeLB(){var ov=document.getElementById('lightbox');if(ov){setStyle(ov,{display:'none'});}curIdx=-1;}
+function nav(d){if(curIdx<0)return;openLB(curIdx+d);}
+function clo(t,sel){return t&&t.closest?t.closest(sel):null;}
+document.addEventListener('click',function(e){
+ var act=clo(e.target,'[data-action]');
+ if(act){var a=act.getAttribute('data-action');
+  if(a==='theme'){var nt=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',nt);ls('theme',nt);themeLabel();center();return;}
+  if(a==='font'){fi=applyFont(fi+1);ls('font-idx',String(fi));return;}
+  if(a==='music'){var u=act.getAttribute('data-music');try{window.open(u,'lecteurMusique','width=480,height=380,scrollbars=yes,resizable=yes');}catch(err){}return;}
+  if(a==='lb-close'){closeLB();return;}
+  if(a==='lb-prev'){nav(-1);return;}
+  if(a==='lb-next'){nav(1);return;}
+ }
+ var th=clo(e.target,'[data-lb]');
+ if(th){e.preventDefault();openLB(imgs().indexOf(th));return;}
+ var ov=document.getElementById('lightbox');
+ if(ov&&e.target===ov){closeLB();}
+},false);
+document.addEventListener('keydown',function(e){
+ var ov=document.getElementById('lightbox');
+ if(ov&&ov.style.display==='flex'){
+  if(e.key==='Escape'){closeLB();}else if(e.key==='ArrowLeft'){nav(-1);}else if(e.key==='ArrowRight'){nav(1);}
+ }
+},false);
+function center(){
+ ['nav.main-menu','nav.social-menu','header.toolbar'].forEach(function(s){
+  setStyle(document.querySelector('body>'+s),{display:'flex','justify-content':'center','align-items':'center','margin':'0 auto','width':'100%','float':'none','flex-wrap':'wrap'});
+ });
+ ['nav.main-menu>ul','nav.social-menu>ul'].forEach(function(s){
+  setStyle(document.querySelector('body>'+s),{display:'flex','justify-content':'center','align-items':'center','flex-wrap':'wrap','margin':'0 auto'});
+ });
+}
+if(document.readyState!=='loading'){center();themeLabel();}
+else{document.addEventListener('DOMContentLoaded',function(){center();themeLabel();},{once:true});}
+})();</script>
+</body>
+</html>

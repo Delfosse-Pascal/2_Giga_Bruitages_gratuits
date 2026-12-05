@@ -1,0 +1,84 @@
+# Seuls les fichiers texte de la racine et des sous-dossiers directs sont versionnés.
+# Les médias restent sur le disque et sur filedn.eu, jamais sur GitHub.
+
+# Profondeur : tout dossier de niveau 2 ou plus est ignoré (ex. Bruitage/Ocean/)
+/*/*/
+
+# Audio (bruitages, musiques)
+*.wav
+*.mp3
+*.flac
+*.ogg
+*.oga
+*.opus
+*.aac
+*.m4a
+*.m4b
+*.wma
+*.aiff
+*.aif
+*.aifc
+*.alac
+*.ape
+*.wv
+*.amr
+*.ac3
+*.mid
+*.midi
+*.caf
+
+# Images
+*.jpg
+*.jpeg
+*.png
+*.gif
+*.webp
+*.bmp
+*.tif
+*.tiff
+*.svg
+*.svgz
+*.ico
+*.heic
+*.avif
+*.psd
+
+# Vidéos
+*.mp4
+*.m4v
+*.mkv
+*.avi
+*.mov
+*.webm
+*.wmv
+*.flv
+*.mpg
+*.mpeg
+*.3gp
+
+# Documents / ebooks
+*.pdf
+*.epub
+*.mobi
+*.azw
+*.azw3
+*.fb2
+*.djvu
+*.cbz
+*.cbr
+
+# Archives
+*.zip
+*.rar
+*.7z
+*.tar
+*.gz
+*.tgz
+*.bz2
+*.xz
+*.iso
+
+# Système
+Thumbs.db
+desktop.ini
+.DS_Store
